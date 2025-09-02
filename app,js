@@ -1,0 +1,35 @@
+
+function buscarVuelos(origen, destino, fechaIda, fechaVuelta) {
+    if (!origen || !destino || !fechaIda || !fechaVuelta) {
+        return "❌ Error: faltan datos para la búsqueda.";
+    }
+    return `✈️ Buscando vuelos desde ${origen} a ${destino} entre ${fechaIda} y ${fechaVuelta}...`;
+}
+
+
+function buscarPaquetes(destino, dias) {
+    if (!destino || !dias) {
+        return "❌ Error: debes ingresar un destino y número de días.";
+    }
+    return `🧳 Mostrando paquetes turísticos en ${destino} para ${dias} días.`;
+}
+
+
+document.getElementById("formVuelos").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const origen = document.getElementById("origen").value;
+    const destino = document.getElementById("destino").value;
+    const fechaIda = document.getElementById("fechaIda").value;
+    const fechaVuelta = document.getElementById("fechaVuelta").value;
+    document.getElementById("resultadoVuelos").textContent =
+        buscarVuelos(origen, destino, fechaIda, fechaVuelta);
+});
+
+
+document.getElementById("formPaquetes").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const destino = document.getElementById("destinoPaquete").value;
+    const dias = document.getElementById("dias").value;
+    document.getElementById("resultadoPaquetes").textContent =
+        buscarPaquetes(destino, dias);
+});
